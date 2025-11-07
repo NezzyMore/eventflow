@@ -1,23 +1,35 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import { toast } from 'sonner';
-
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AppLogo } from '@/components/shared/AppLogo';
-import { resetPasswordForEmail } from '@/app/_actions/auth.actions';
-import { Loader2 } from 'lucide-react';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import * as z from "zod";
+import { resetPasswordForEmail } from "@/app/_actions/auth.actions";
+import AppLogo from "@/components/shared/AppLogo";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 
 const formSchema = z.object({
-    email: z.string().email({ message: 'Enter a valid email address.' }),
+    email: z.string().email({ message: "Enter a valid email address." }),
 });
 
 type ForgotPasswordFormValues = z.infer<typeof formSchema>;
@@ -29,7 +41,7 @@ export default function ForgotPasswordPage() {
     const form = useForm<ForgotPasswordFormValues>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            email: '',
+            email: "",
         },
     });
 
@@ -37,7 +49,9 @@ export default function ForgotPasswordPage() {
 
     const onSubmit = async (values: ForgotPasswordFormValues) => {
         setError(null);
-        const result = await resetPasswordForEmail(new FormData(form.getValues() as any));
+        const result = await resetPasswordForEmail(
+            new FormData(form.getValues() as any)
+        );
 
         if (result?.error) {
             setError(result.error);
@@ -50,15 +64,20 @@ export default function ForgotPasswordPage() {
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center p-4">
-            <AppLogo className="mb-8" />
+            <AppLogo />
             <Card className="w-full max-w-md">
                 <CardHeader>
                     <CardTitle className="text-2xl">Forgot Password</CardTitle>
-                    <CardDescription>Enter your email to receive a password reset link.</CardDescription>
+                    <CardDescription>
+                        Enter your email to receive a password reset link.
+                    </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Form {...form}>
-                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                        <form
+                            onSubmit={form.handleSubmit(onSubmit)}
+                            className="space-y-4"
+                        >
                             {error && (
                                 <Alert variant="destructive">
                                     <AlertTitle>Error</AlertTitle>
@@ -72,13 +91,20 @@ export default function ForgotPasswordPage() {
                                     <FormItem>
                                         <FormLabel>Email</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="m@example.com" {...field} />
+                                            <Input
+                                                placeholder="m@example.com"
+                                                {...field}
+                                            />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
                                 )}
                             />
-                            <Button type="submit" className="w-full" disabled={isSubmitting}>
+                            <Button
+                                type="submit"
+                                className="w-full"
+                                disabled={isSubmitting}
+                            >
                                 {isSubmitting ? (
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                                 ) : null}
